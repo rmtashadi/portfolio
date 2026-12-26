@@ -774,20 +774,28 @@ $$(".detail").forEach((b) =>
     const ctl = new AbortController(),
       tm = setTimeout(() => ctl.abort(), 9000);
     try {
-      const r = await fetch(DB.url.replace(/\/$/, "") + "/rest/v1/" + path, {
-        method: body ? "POST" : "GET",
-        signal: ctl.signal,
-        body: body && JSON.stringify(body),
-        headers: {
-          apikey: DB.key,
-          ...(DB.key.startsWith("eyJ")
-            ? { Authorization: "Bearer " + DB.key }
-            : {}),
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
+      const r = await fetch(
+        DB.url.replace(/\/+$/, "").replace(/\/rest\/v1$/, "") +
+          "/rest/v1/" +
+          path,
+        {
+          method: body ? "POST" : "GET",
+          signal: ctl.signal,
+          body: body && JSON.stringify(body),
+          headers: {
+            apikey: DB.key,
+            ...(DB.key.startsWith("eyJ")
+              ? { Authorization: "Bearer " + DB.key }
+              : {}),
+            "Content-Type": "application/json",
+            Prefer: "return=minimal",
+          },
         },
-      });
-      if (!r.ok) throw new Error("HTTP " + r.status);
+      );
+      if (!r.ok) {
+        const m = await r.text().catch(() => "");
+        throw new Error(r.status + " " + m.slice(0, 160));
+      }
       const t = await r.text();
       return t ? JSON.parse(t) : null;
     } finally {
@@ -1053,8 +1061,13 @@ $$(".detail").forEach((b) =>
         toast("Penyimpanan penuh, coba tanpa foto");
         return;
       }
-    } catch {
-      toast("Komentar gagal terkirim, coba lagi");
+    } catch (err) {
+      console.error("Komentar gagal terkirim:", err);
+      toast(
+        "Komentar gagal terkirim (" +
+          String(err.message || err).split(" ")[0] +
+          "), coba lagi",
+      );
       return;
     } finally {
       sending = false;
