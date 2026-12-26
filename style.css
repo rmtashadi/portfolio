@@ -412,6 +412,9 @@ img {
   background: var(--lightbg);
   color: var(--ink);
 }
+.nav.light {
+  background: transparent;
+}
 .title {
   text-align: center;
   font:
