@@ -893,7 +893,6 @@ folders.forEach((f) => {
     closeFolders(f); setMenu(false); f.classList.toggle("open", open);
   });
   more.addEventListener("click", (e) => { e.stopPropagation(); closeFolders(f); setMenu(!f.classList.contains("menu-open")); });
-  $('[data-act="open"]', f).addEventListener("click", (e) => { e.stopPropagation(); setMenu(false); f.classList.add("open"); });
   $('[data-act="explore"]', f).addEventListener("click", (e) => { e.stopPropagation(); setMenu(false); explore(id); });
   f.addEventListener("keydown", (e) => { if (e.target === f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); f.click(); } });
 });
