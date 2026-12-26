@@ -1110,7 +1110,7 @@ $$(".detail").forEach((b) =>
     const note = $(".note", cForm);
     if (note)
       note.textContent =
-        "Maks. 5 MB. Komentar tersimpan dan bisa dilihat semua pengunjung."; // di HTML tertulis versi "belum terhubung"
+        "Komentarmu akan tampil di dinding ini untuk semua pengunjung."; // di HTML tertulis versi "belum terhubung"
     empty.textContent = "Memuat komentar…";
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden && stale()) sync();
